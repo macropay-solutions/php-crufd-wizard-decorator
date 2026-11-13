@@ -87,6 +87,8 @@ OBS.
 - The ```withRelations, withRelationsCount, withRelationsExistence``` query params will be disregarded. These are to be used only internally with undecorated request.
 - 202 http response code will not be decorated, and it can be used to send messaged to FE. Example: {"message":"Accepted"}
 - 204 http response will be decorated as empty body.
+- Relation columns mapped in `getRelationMappings()` are flattened into the resource row. The decorated keys are written in this order: the resource mappings, then each relation's mappings in the order they are declared, then `pki`. If two mappings produce the same decorated key, the later one overwrites the earlier one. This is by design, for example to let a relation column replace a resource column. A relation that is `null` writes `null` to all its mapped keys.
+- To keep both values, prefix each relation mapping with its relation name, as `roleRelationName` and `roleRelationColor` do in the example below.
 
 
 Use the middleware in your crud route definition for each method if you have only few routes (it is faster to use the middleware FQN directly in the route definition):
