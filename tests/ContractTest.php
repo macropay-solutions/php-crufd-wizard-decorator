@@ -60,6 +60,9 @@ class ContractTest extends TestCase
             return new \MacropaySolutions\Kernel\Events\Dispatcher($app);
         }, '__invoke']);
 
+        // the controller reads the keys collision of the current request when it is built
+        $app->instance('request', new Request());
+
         \MacropaySolutions\Kernel\Container\Container::setInstance($app);
     }
 
