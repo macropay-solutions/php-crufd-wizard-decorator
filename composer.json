@@ -23,7 +23,7 @@
     "nesbot/carbon": "^3.16.0",
     "phpunit/phpunit": "^10.5",
     "psr/log": "^1.0 || ^2.0 || ^3.0",
-    "symfony/http-foundation": "^6.4|^7.4"
+    "symfony/http-foundation": "^7.4"
   },
   "suggest": {
     "macropay-solutions/php-framework": "dev-production",
